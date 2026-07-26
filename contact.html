@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JK046CKMR6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JK046CKMR6');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About & Contact | Schull Connect</title>
+  <link rel="icon" href="images/logo-image.png" type="image/x-icon">
+  <meta name="description" content="Contact Us!">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  color: #222;
+  background-color: #f5f5f5;
+}
+
+body.dark {
+  color: #eee;
+  background-color: #1e1e1e;
+}
+
+.contact {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background-color: white;
+}
+
+body.dark .contact {
+  background-color: #343434;
+}
+
+.contact h2 {
+  color: #4f31aa;
+  margin-bottom: 1rem;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact input,
+.contact textarea {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+  background-color: #fff;
+  color: #222;
+  transition: border 0.3s, background 0.3s;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+  border-color: #4f31aa;
+  outline: none;
+}
+
+body.dark .contact input,
+body.dark .contact textarea {
+  background-color: #1e1e1e;
+  color: #eee;
+  border: 1px solid #666;
+}
+
+.contact button {
+  background: #3a1078;
+  color: white;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact button:hover {
+  background: #2c0e5d;
+}
+
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <nav class="navbar">
+    <a href="index.html" class="logo">Schull Connect</a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="submit.html">Submit</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="weather.html">Weather</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="tourist.html">Tourist Guide</a></li>
+      <!--<li id="adminLink" style="display: none;"><a href="admin.html">Admin</a></li>
+      <li id="authLink"><a href="login.html">Login</a></li>-->
+    </ul>
+  </nav>
+</header>
+<button id="darkModeToggle">Toggle Dark Mode</button>
+
+
+
+<section class="contact">
+  <h2>Contact Us</h2>
+  <form action="https://formsubmit.co/contact.pixelcork@gmail.com" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+  if (isLoggedIn) {
+    document.getElementById('adminLink').style.display = 'block';
+    document.getElementById('authLink').innerHTML = '<a href="#" onclick="logout()">Logout</a>';
+  }
+
+  function logout() {
+    localStorage.removeItem('isLoggedIn');
+    window.location.href = 'login.html';
+  }
+</script>
+<script>
+const toggle = document.getElementById('darkModeToggle');
+
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark');
+}
+
+toggle?.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+});
+</script>
+  <footer>
+    <div class="footer">
+      <p>&copy; 2025 Schull Connect — Local Connections Made Simple</p>
+      <p><a href="about.html">About</a> | <a href="privacy.html">Privacy</a> | 
+        <a href="TOS.html">Terms & Conditions</a> | <a href="contact.html">Contact</a></p>
+      <div style="font-size: 16px; text-align: center; color: #888; padding: 4px 0; margin-bottom: 13px;">
+  Powered by <a href="https://pixelcork.eu" target="_blank" style="color: #08C076; text-decoration: none;">PixelCork.eu</a>
+</div>
+
+                <!-- PixelCork credit (copy-paste) -->
+                <div class="pc-credit" aria-label="Website by PixelCork">
+                  <a href="https://pixelcork.eu/" class="pc-credit-link" title="PixelCork — Web design Cork" target="_blank" rel="noopener noreferrer">Website by PixelCork</a>
+                  <span class="pc-credit-sep" aria-hidden="true">•</span>
+                  <a href="https://pixelcork.eu/portfolio.html" class="pc-credit-link" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                </div>
+
+                <style>
+                    .pc-credit{--pc-accent:#44BB88;display:inline-flex;gap:.5rem;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:0.9rem;color:#9fb0c2}
+                    .pc-credit .pc-credit-link{color:inherit;text-decoration:none;padding:6px 8px;border-radius:6px;font-weight:600;transition:background .18s,transform .12s}
+                    .pc-credit .pc-credit-link:hover{background:rgba(68,187,136,0.08);color:var(--pc-accent);transform:translateY(-1px)}
+                    .pc-credit .pc-credit-sep{color:#4b6070;font-weight:700}
+                    @media (prefers-reduced-motion:reduce){.pc-credit .pc-credit-link{transition:none}}
+                </style>
+    </div>
+  </footer>
+</body>
+</html>

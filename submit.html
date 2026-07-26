@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JK046CKMR6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JK046CKMR6');
+</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submit Listing - Schull Connect</title>
+  <link rel="icon" href="images/logo-image.png" type="image/x-icon">
+  <meta name="description" content="Submit Your Own Listing Today!">
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    body.dark .form-section {
+  background-color: #343434;
+}
+
+    .form-section {
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      max-width: 700px;
+      margin: 20px auto;
+    }
+
+    .form-section h2 {
+      margin-bottom: 20px;
+      color: #1D366F;
+    }
+
+    form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background-color: #3795bd;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #2d7ca0;
+    }
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <nav class="navbar">
+    <a href="index.html" class="logo">Schull Connect</a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="submit.html">Submit</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="weather.html">Weather</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="tourist.html">Tourist Guide</a></li>
+      <!--<li id="adminLink" style="display: none;"><a href="admin.html">Admin</a></li>
+      <li id="authLink"><a href="login.html">Login</a></li>-->
+    </ul>
+  </nav>
+</header>
+<button id="darkModeToggle">Toggle Dark Mode</button>
+
+  <div class="container">
+    <section class="form-section">
+      <h2>Post Your Listing</h2>
+      <form id="listing-form">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" placeholder="Looking for a babysitter" required />
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" maxlength="300" rows="4" placeholder="Set of four chairs" required></textarea>
+        <div id="charCount" style="font-size: 0.9em; color: #666;">0 / 300 characters</div>
+
+        <label for="image">Upload Image <span style="font-weight: normal; color: #666;">(Optional)</span></label>
+        <input type="file" id="image" name="image" accept="*/*" />
+        <span class="file-name" id="fileNameDisplay">No file selected</span>
+
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="">Select Category</option>
+          <option>Services</option>
+          <option>Rentals</option>
+          <option>Events</option>
+          <option>Buy & Sell</option>
+        </select>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" placeholder="Durrus" required />
+
+        <label for="price">Price (€) <span style="font-weight: normal; color: #666;">(Optional: Only if this listing involves payment)</span></label>
+        <input type="number" id="price" name="price" placeholder="15" />
+
+        <label for="contact">Contact Email <span style="font-weight: normal; color: #666;">(Optional)</span></label>
+        <input type="email" id="contact" name="contact" placeholder="example@email.com" />
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="087 123 4567" />
+
+        <label class="section-label">Listing Type <span style="font-weight: normal; color: #666;">(Select who you wish to see your listing)</span></label>
+          <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="local" /> Local</label>
+            <label class="checkbox-label"><input type="checkbox" name="tourist" /> Tourist</label>
+          </div>
+
+         <!-- <label class="upgrade-label">
+            <input name="upgrade" type="checkbox" />
+            <span class="checkmark"></span>
+              Upgraded Ad?
+          </label>-->
+
+          
+
+        <div style="text-align: left; margin-top: 10px;">
+  <button id="submit-button" type="submit" class="btn">Submit Listing</button><br>
+  <span style="font-weight: normal; color: #666; display: block; margin-top: 5px;">
+    *Your ad will be reviewed before going live*
+  </span>
+</div>
+
+      </form>
+      <div id="message" style="display: none; margin: 20px; padding: 10px; border-radius: 4px; font-weight: bold;"></div>
+    </section>
+  </div>
+  <script>
+    const form = document.getElementById("listing-form");
+    const submitButton = document.getElementById("submit-button");
+    const messageDiv = document.getElementById("message");
+    const fileInput = document.getElementById("image");
+    const fileNameDisplay = document.getElementById("fileNameDisplay");
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) {
+        fileNameDisplay.textContent = fileInput.files[0].name;
+      } else {
+        fileNameDisplay.textContent = "No file selected";
+      }
+    });
+
+    function getBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = err => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      messageDiv.textContent = "Submitting...";
+      messageDiv.style.display = "block";
+      messageDiv.style.backgroundColor = "beige";
+      messageDiv.style.color = "black";
+      submitButton.disabled = true;
+      submitButton.classList.add("is-loading");
+
+      try {
+        const formData = new FormData(form);
+        const formDataObj = {};
+
+        // Convert FormData entries to object
+        for (const [key, value] of formData.entries()) {
+          formDataObj[key] = value;
+        }
+
+        if (fileInput.files.length > 0) {
+          const base64 = await getBase64(fileInput.files[0]);
+          formDataObj.fileName = fileInput.files[0].name;
+          formDataObj.fileData = base64;
+        }
+
+        const scriptURL = "https://script.google.com/macros/s/AKfycbxkyLDcteStcpp29vIYmUw0XbOlJrybK6JiObX9--nG2d9ME5Bxu1lxp64ELCi0Po_a0Q/exec";
+
+        const response = await fetch(scriptURL, {
+          method: "POST",
+          body: new URLSearchParams(formDataObj),
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        });
+
+        const data = await response.json();
+
+        if (data.status === "success") {
+          messageDiv.textContent = data.message || "Data submitted successfully!";
+          messageDiv.style.backgroundColor = "#48c78e";
+          messageDiv.style.color = "white";
+          form.reset();
+          fileNameDisplay.textContent = "No file selected";
+        } else {
+          throw new Error(data.message || "Submission failed");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        messageDiv.textContent = "Error: " + error.message;
+        messageDiv.style.backgroundColor = "#f14668";
+        messageDiv.style.color = "white";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.classList.remove("is-loading");
+
+        setTimeout(() => {
+          messageDiv.textContent = "";
+          messageDiv.style.display = "none";
+        }, 4000);
+      }
+    });
+
+    // Cancel button resets form and file display
+    const cancelButton = form.querySelector("button.is-danger");
+    cancelButton.addEventListener("click", () => {
+      form.reset();
+      fileNameDisplay.textContent = "No file selected";
+      messageDiv.style.display = "none";
+    });
+  </script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+  if (isLoggedIn) {
+    document.getElementById('adminLink').style.display = 'block';
+    document.getElementById('authLink').innerHTML = '<a href="#" onclick="logout()">Logout</a>';
+  }
+
+  function logout() {
+    localStorage.removeItem('isLoggedIn');
+    window.location.href = 'login.html';
+  }
+</script>
+<script>
+  const description = document.getElementById('description');
+const charCount = document.getElementById('charCount');
+const maxLength = description.getAttribute('maxlength');
+
+description.addEventListener('input', () => {
+  const currentLength = description.value.length;
+  charCount.textContent = `${currentLength} / ${maxLength} characters`;
+});
+
+</script>
+<script>
+const toggle = document.getElementById('darkModeToggle');
+
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark');
+}
+
+toggle?.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+});
+</script>
+  <footer>
+    <div class="footer">
+      <p>&copy; 2025 Schull Connect — Local Connections Made Simple</p>
+      <p><a href="about.html">About</a> | <a href="privacy.html">Privacy</a> | 
+        <a href="TOS.html">Terms & Conditions</a> | <a href="contact.html">Contact</a></p>
+      <div style="font-size: 16px; text-align: center; color: #888; padding: 4px 0; margin-bottom: 13px;">
+  Powered by <a href="https://pixelcork.eu" target="_blank" style="color: #08C076; text-decoration: none;">PixelCork.eu</a>
+</div>
+
+                <!-- PixelCork credit (copy-paste) -->
+                <div class="pc-credit" aria-label="Website by PixelCork">
+                  <a href="https://pixelcork.eu/" class="pc-credit-link" title="PixelCork — Web design Cork" target="_blank" rel="noopener noreferrer">Website by PixelCork</a>
+                  <span class="pc-credit-sep" aria-hidden="true">•</span>
+                  <a href="https://pixelcork.eu/portfolio.html" class="pc-credit-link" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                </div>
+
+                <style>
+                    .pc-credit{--pc-accent:#44BB88;display:inline-flex;gap:.5rem;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:0.9rem;color:#9fb0c2}
+                    .pc-credit .pc-credit-link{color:inherit;text-decoration:none;padding:6px 8px;border-radius:6px;font-weight:600;transition:background .18s,transform .12s}
+                    .pc-credit .pc-credit-link:hover{background:rgba(68,187,136,0.08);color:var(--pc-accent);transform:translateY(-1px)}
+                    .pc-credit .pc-credit-sep{color:#4b6070;font-weight:700}
+                    @media (prefers-reduced-motion:reduce){.pc-credit .pc-credit-link{transition:none}}
+                </style>
+    </div>
+  </footer>
+</body>
+</html>

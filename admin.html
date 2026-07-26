@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Schull Connect</title>
+    <link rel="icon" href="images/logo-image.png" type="image/x-icon">
+    <meta name="description" content="A Guide For Tourist!">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        background: #f7f7f8;
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+      }
+
+      .dashboard {
+        max-width: 1000px;
+        margin: auto;
+        padding: 2rem;
+      }
+
+      .dashboard h1 {
+        text-align: center;
+        color: #3a1078;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2rem;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      th,
+      td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+      }
+
+      th {
+        background-color: #4f31aa;
+        color: white;
+      }
+
+      tr:hover {
+        background: #f1f1f1;
+      }
+
+      .btn {
+        padding: 0.4rem 0.8rem;
+        background: #3795bd;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-right: 5px;
+      }
+
+      .btn-danger {
+        background: #e63946;
+      }
+    </style>
+    <script>
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+  </head>
+  <body>
+<header class="main-header">
+  <nav class="navbar">
+    <a href="index.html" class="logo">Schull Connect</a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="submit.html">Submit</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="tourist.html">Tourist Guide</a></li>
+      <li><a href="about.html">About</a></li>
+      <li id="adminLink" style="display: none;"><a href="admin.html">Admin</a></li>
+      <li id="authLink"><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+    <div class="dashboard">
+      <h1>Admin Dashboard</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="listingTable"></tbody>
+      </table>
+    </div>
+
+    <script>
+      fetch("https://script.google.com/macros/s/AKfycbxkyLDcteStcpp29vIYmUw0XbOlJrybK6JiObX9--nG2d9ME5Bxu1lxp64ELCi0Po_a0Q/exec")
+        .then((res) => res.json())
+        .then((data) => {
+          const tableBody = document.getElementById("listingTable");
+          tableBody.innerHTML = "";
+
+          data.forEach((item, index) => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+              <td contenteditable="true">${item.title || "No Title"}</td>
+              <td contenteditable="true">${item.category || "-"}</td>
+              <td contenteditable="true">${item.location || "-"}</td>
+              <td>${new Date(item.timestamp).toLocaleDateString() || "-"}</td>
+              <td>
+                <button class="btn" onclick="updateRow(${index}, this)">Edit</button>
+                <button class="btn btn-danger" onclick="deleteRow(${index})">Delete</button>
+              </td>
+            `;
+
+            tableBody.appendChild(row);
+          });
+        });
+
+      function updateRow(index, btn) {
+        const row = btn.closest("tr");
+        const cells = row.querySelectorAll("td");
+        const payload = {
+          index,
+          title: cells[0].innerText,
+          category: cells[1].innerText,
+          location: cells[2].innerText,
+        };
+
+        fetch("https://script.google.com/macros/s/AKfycbxkyLDcteStcpp29vIYmUw0XbOlJrybK6JiObX9--nG2d9ME5Bxu1lxp64ELCi0Po_a0Q/exec?action=edit", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        }).then(() => alert("Edited successfully!"));
+      }
+
+      function deleteRow(index) {
+        if (confirm("Are you sure you want to delete this row?")) {
+          fetch("https://script.google.com/macros/s/AKfycbxkyLDcteStcpp29vIYmUw0XbOlJrybK6JiObX9--nG2d9ME5Bxu1lxp64ELCi0Po_a0Q/exec?action=delete", {
+            method: "POST",
+            body: JSON.stringify({ index }),
+          }).then(() => {
+            alert("Deleted successfully!");
+            location.reload();
+          });
+        }
+      }
+    </script>
+    <script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+  if (isLoggedIn) {
+    document.getElementById('adminLink').style.display = 'block';
+    document.getElementById('authLink').innerHTML = '<a href="#" onclick="logout()">Logout</a>';
+  }
+
+  function logout() {
+    localStorage.removeItem('isLoggedIn');
+    window.location.href = 'login.html';
+  }
+</script>
+
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login | Schull Connect</title>
+  <link rel="icon" href="images/logo-image.png" type="image/x-icon">
+  <meta name="description" content="A Guide For Tourist!">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7f7f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+    .login-container h2 {
+      text-align: center;
+      color: #3a1078;
+      margin-bottom: 1.5rem;
+    }
+    .login-container input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 0.75rem;
+      background: #3a1078;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .login-container button:hover {
+      background: #2c0e5d;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <button onclick="login()">Login</button>
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Replace these credentials with your own
+      const validUsername = 'PixelCork';
+      const validPassword = 'webs4you2025!';
+
+      if (username === validUsername && password === validPassword) {
+        // Store login status in localStorage
+        localStorage.setItem('isLoggedIn', 'true');
+        // Redirect to admin dashboard
+        window.location.href = 'admin.html';
+      } else {
+        alert('Invalid credentials. Please try again.');
+      }
+    }
+  </script>
+</body>
+</html>

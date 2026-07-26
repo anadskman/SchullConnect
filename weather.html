@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JK046CKMR6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JK046CKMR6');
+</script>
+  <link rel="icon" href="images/logo-image.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schull Weekly Weather</title>
+  <meta name="description" content="Schull's live weather. View up to 5 days!">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --main-bg: #eef1f4;
+      --card-bg: rgb(215, 211, 211);
+      --text-color: #333;
+      --detail-color: #555;
+    }
+
+    body.dark {
+      --main-bg: #1e1e1e;
+      --card-bg: #2c2c2c;
+      --text-color: #eee;
+      --detail-color: #aaa;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--main-bg);
+      color: var(--text-color);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .forecast {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .day {
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .day:hover {
+      transform: scale(1.03);
+    }
+
+    .details {
+      margin-top: 0.5rem;
+      display: none;
+      font-size: 0.85rem;
+      color: var(--detail-color);
+    }
+
+    .day.expanded .details {
+      display: block;
+    }
+
+    .weather-icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .forecast {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+      #darkModeToggle {
+        top: 0.5rem;
+        right: 0.5rem;
+        font-size: 0.8rem;
+        padding: 0.3rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+ <header class="main-header">
+  <nav class="navbar">
+    <a href="index.html" class="logo">Schull Connect</a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="submit.html">Submit</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="weather.html">Weather</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="tourist.html">Tourist Guide</a></li>
+      <!--<li id="adminLink" style="display: none;"><a href="admin.html">Admin</a></li>
+      <li id="authLink"><a href="login.html">Login</a></li>-->
+    </ul>
+  </nav>
+</header>
+<button id="darkModeToggle">Toggle Dark Mode</button>
+  <div class="forecast" id="forecast"></div>
+
+  <footer>
+    <div class="footer">
+      <p>&copy; 2025 Schull Connect — Local Connections Made Simple</p>
+      <p><a href="about.html">About</a> | <a href="privacy.html">Privacy</a> | 
+        <a href="TOS.html">Terms & Conditions</a> | <a href="contact.html">Contact</a></p>
+      <div style="font-size: 16px; text-align: center; color: #888; padding: 4px 0; margin-bottom: 13px;">
+  Powered by <a href="https://pixelcork.eu" target="_blank" style="color: #08C076; text-decoration: none;">PixelCork.eu</a>
+</div>
+
+                <!-- PixelCork credit (copy-paste) -->
+                <div class="pc-credit" aria-label="Website by PixelCork">
+                  <a href="https://pixelcork.eu/" class="pc-credit-link" title="PixelCork — Web design Cork" target="_blank" rel="noopener noreferrer">Website by PixelCork</a>
+                  <span class="pc-credit-sep" aria-hidden="true">•</span>
+                  <a href="https://pixelcork.eu/portfolio.html" class="pc-credit-link" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                </div>
+
+                <style>
+                    .pc-credit{--pc-accent:#44BB88;display:inline-flex;gap:.5rem;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:0.9rem;color:#9fb0c2}
+                    .pc-credit .pc-credit-link{color:inherit;text-decoration:none;padding:6px 8px;border-radius:6px;font-weight:600;transition:background .18s,transform .12s}
+                    .pc-credit .pc-credit-link:hover{background:rgba(68,187,136,0.08);color:var(--pc-accent);transform:translateY(-1px)}
+                    .pc-credit .pc-credit-sep{color:#4b6070;font-weight:700}
+                    @media (prefers-reduced-motion:reduce){.pc-credit .pc-credit-link{transition:none}}
+                </style>
+    </div>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const toggle = document.getElementById("darkModeToggle");
+    const prefersDark = localStorage.getItem("theme") === "dark";
+
+    if (prefersDark) document.body.classList.add("dark");
+
+    toggle.onclick = () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    };
+
+    // Weather fetch
+    const apiKey = "11b28044f45c634e4807cf33f84c560b";
+    const lat = 51.5274;
+    const lon = -9.5502;
+
+    async function getWeather() {
+      try {
+        const res = await fetch(
+          `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`
+        );
+
+        if (!res.ok) {
+          throw new Error(`HTTP error ${res.status}`);
+        }
+
+        const data = await res.json();
+        const list = data.list;
+
+        // Group by day
+        const dailyData = {};
+        list.forEach(item => {
+          const date = new Date(item.dt_txt);
+          const day = date.toLocaleDateString("en-IE", { weekday: "short" });
+          if (!dailyData[day]) dailyData[day] = [];
+          dailyData[day].push(item);
+        });
+
+        const container = document.getElementById("forecast");
+        container.innerHTML = "";
+
+        Object.entries(dailyData).slice(0, 5).forEach(([day, entries]) => {
+          const mid = entries[Math.floor(entries.length / 2)];
+          const icon = `https://openweathermap.org/img/wn/${mid.weather[0].icon}@2x.png`;
+          const temps = entries.map(e => e.main.temp);
+          const min = Math.min(...temps);
+          const max = Math.max(...temps);
+
+          const html = `
+            <div class="day" onclick="this.classList.toggle('expanded')">
+              <div><strong>${day}</strong></div>
+              <img src="${icon}" class="weather-icon" alt="icon">
+              <div>${Math.round(mid.main.temp)}°C</div>
+              <div class="details">
+                <div>Min: ${Math.round(min)}°C</div>
+                <div>Max: ${Math.round(max)}°C</div>
+                <div>Humidity: ${mid.main.humidity}%</div>
+                <div>Wind: ${mid.wind.speed} m/s</div>
+                <div>${mid.weather[0].description}</div>
+              </div>
+            </div>
+          `;
+          container.innerHTML += html;
+        });
+      } catch (err) {
+        console.error("Error loading weather:", err);
+        document.getElementById("forecast").innerHTML = "<p>Couldn't load weather data.</p>";
+      }
+    }
+
+    getWeather();
+  </script>
+  <script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+  if (isLoggedIn) {
+    document.getElementById('adminLink').style.display = 'block';
+    document.getElementById('authLink').innerHTML = '<a href="#" onclick="logout()">Logout</a>';
+  }
+
+  function logout() {
+    localStorage.removeItem('isLoggedIn');
+    window.location.href = 'login.html';
+  }
+</script>
+
+</body>
+</html>
