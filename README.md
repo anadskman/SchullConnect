@@ -1,2 +1,3 @@
 # Schullconnect
 
+beta test
