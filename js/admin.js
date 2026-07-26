@@ -293,25 +293,18 @@ listings.find(x=>x.id===id);
 
 
 
-await supabase
+const { data, error } = await supabase
+    .from("listings")
+    .update({
+        approved: true,
+        status: "approved"
+    })
+    .eq("id", id)
+    .select();
 
-.from("listings")
 
-.update({
-
-status:
-listing.status === "approved"
-?
-"pending"
-:
-"approved"
-
-})
-
-.eq(
-"id",
-id
-);
+console.log("Update result:", data);
+console.log("Update error:", error);
 
 
 
