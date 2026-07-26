@@ -1,0 +1,105 @@
+.submit-page{
+
+max-width:700px;
+
+margin:auto;
+
+}
+
+
+.category-select{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:12px;
+
+}
+
+
+.category-select button{
+
+padding:15px;
+
+border:none;
+
+border-radius:16px;
+
+background:white;
+
+box-shadow:var(--shadow);
+
+}
+
+
+.category-select button.active{
+
+background:var(--primary);
+
+color:white;
+
+}
+
+textarea {
+    resize: none;
+}
+
+.upload-area{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    border:2px dashed #b7c6d4;
+
+    border-radius:20px;
+
+    background:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.upload-area:hover{
+
+    border-color:var(--primary);
+
+    background:#f5fbff;
+
+}
+
+.upload-area h3{
+
+    margin-top:15px;
+
+}
+
+.upload-area p{
+
+    margin-top:6px;
+
+    color:var(--text-light);
+
+}
+
+#preview{
+
+    width:100%;
+
+    max-height:350px;
+
+    border-radius:16px;
+
+    object-fit:cover;
+
+}

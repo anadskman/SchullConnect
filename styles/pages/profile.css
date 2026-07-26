@@ -1,0 +1,117 @@
+.profile-page{
+
+    max-width:600px;
+
+    margin:auto;
+
+    padding:20px;
+
+}
+
+
+.profile-card{
+
+    background:var(--surface);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    margin-bottom:16px;
+
+}
+
+
+
+.profile-card h2{
+
+    margin-top:0;
+
+}
+
+
+
+.profile-actions{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+
+
+.profile-actions a,
+.admin-button{
+
+    padding:14px;
+
+    background:var(--accent);
+
+    color:white;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+}
+
+
+
+.setting-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+
+#themeToggle{
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+
+
+#logoutButton{
+
+    width:100%;
+
+    margin-top:20px;
+
+}
+
+
+
+.light{
+
+    --bg:#f5f5f5;
+
+    --surface:#ffffff;
+
+    --text:#111;
+
+}
+
+
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+}

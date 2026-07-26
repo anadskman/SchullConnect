@@ -1,0 +1,68 @@
+.bottomnav{
+
+    position:fixed;
+
+    bottom:0;
+
+    left:0;
+
+    right:0;
+
+    background:var(--surface);
+
+    border-top:var(--border);
+
+    backdrop-filter:blur(20px);
+
+}
+
+.bottomnav nav{
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+    height:75px;
+
+}
+
+.bottomnav a{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:4px;
+
+    font-size:.8rem;
+
+    color:var(--text-light);
+
+    transition:var(--transition);
+
+}
+
+.bottomnav svg{
+
+    width:22px;
+
+    height:22px;
+    margin-bottom: -15px;
+
+}
+
+.bottomnav a:hover{
+
+    color:var(--primary);
+
+}
+
+.bottomnav a.active{
+
+    color:var(--primary);
+
+}

@@ -1,0 +1,38 @@
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header nav a {
+    display: flex;
+    align-items: center;
+    font-weight:bold ;
+    padding-right: 30px;
+}
+
+header nav svg {
+    padding:0 4px;
+}
+
+header nav button {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
+    font-weight: 600;
+    margin: 0 2px;
+    color: var(--text);
+}
+
+#shareBtn {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.listing-hero img{
+
+    width:100%;
+
+    border-radius:20px;
+
+}

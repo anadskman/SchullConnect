@@ -1,0 +1,27 @@
+.listing-actions{
+
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+
+}
+
+
+.listing-actions .delete{
+
+    background:#dc2626;
+    color:white;
+    border:none;
+
+}
+
+.listing-actions {
+    display:flex !important;
+    gap:10px;
+    margin-top:15px;
+}
+
+.listing-actions a,
+.listing-actions button {
+    display:block !important;
+}

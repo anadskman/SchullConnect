@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Admin Dashboard | SchullConnect</title>
+        <meta name="description" content="Discover local events, businesses, jobs, deals and community notices across West Cork. Share your own listings for free on SchullConnect.">
+        <meta name="theme-color" content="#0077B6">
+        <meta name="robots" content="index,follow">
+        <meta name="author" content="Pixelcork">
+        <link rel="canonical" href="https://schullconnect.eu/">
+        <link rel="icon" href="assets/favicon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="styles/styles.css">
+        <link rel="stylesheet" href="styles/pages/admin.css">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="SchullConnect">
+        <meta property="og:description" content="Discover everything happening in West Cork.">
+        <meta property="og:image" content="https://schullconnect.eu/assets/og-image.webp">
+        <meta property="og:url" content="https://schullconnect.eu/">
+        <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json">
+            {
+              "@context":"https://schema.org",
+              "@type":"WebSite",
+              "name":"SchullConnect",
+              "url":"https://schullconnect.eu",
+              "potentialAction":{
+                "@type":"SearchAction",
+                "target":"https://schullconnect.eu/search?q={search_term_string}",
+                "query-input":"required name=search_term_string"
+              }
+            }
+        </script>
+    </head>
+    <body>
+        <header>
+            <nav class="nav" aria-label="Main Navigation">
+                <a href="index.html">
+                    <img src="assets/SC-Header-Logo.webp" alt="Schull Connect Logo">
+                </a>
+                <h1>Admin</h1>
+                <a href="profile.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" 
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </a>
+            </nav>
+        </header>
+
+
+
+    <main class="admin-page">
+
+        <section class="admin-header">
+
+            <div>
+
+                <h2>Dashboard</h2>
+
+                <p>
+                    Moderate listings and manage featured content.
+                </p>
+
+            </div>
+
+            <div class="admin-stats">
+
+                <div class="stat-card">
+                    <span id="pendingCount">0</span>
+                    <small>Pending</small>
+                </div>
+
+                <div class="stat-card">
+                    <span id="approvedCount">0</span>
+                    <small>Approved</small>
+                </div>
+
+                <div class="stat-card">
+                    <span id="featuredCount">0</span>
+                    <small>Featured</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="toolbar">
+
+            <input
+                id="searchInput"
+                type="search"
+                placeholder="Search listings..."
+            >
+
+            <select id="categoryFilter">
+
+                <option value="">All Categories</option>
+
+                <option value="events">Events</option>
+
+                <option value="jobs">Jobs</option>
+
+                <option value="businesses">Businesses</option>
+
+                <option value="deals">Deals</option>
+
+                <option value="notices">Notices</option>
+
+                <option value="lost">Lost & Found</option>
+
+            </select>
+
+        </section>
+
+
+        <section class="tabs">
+
+            <button class="tab active" data-status="pending">
+            Pending
+            </button>
+            
+            <button class="tab" data-status="approved">
+            Approved
+            </button>
+            
+            <button class="tab" data-status="rejected">
+            Rejected
+            </button>
+            
+            <button class="tab" data-status="all">
+            All
+            </button>
+
+        </section>
+
+
+        <section>
+
+            <div id="adminListings">
+
+                <div class="loading">
+                    Loading...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="bottomnav">
+            <nav aria-label="Bottom Navigation">
+                <a href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><br>Home</a>
+                <a href="discover.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-icon lucide-search"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><br>Browse</a>
+                <a href="submit.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg><br>Add</a>
+                <a href="saved.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bookmark-icon lucide-bookmark"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><br>Saved</a>
+                <a href="profile.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><br>Account</a>
+            </nav>
+        </div>
+
+        <footer style="display: none;">
+            <div class="footer-bottom">
+                <div class="pc-credit" aria-label="Website by PixelCork">
+                  <a href="https://pixelcork.eu/" class="pc-credit-link" title="PixelCork - Web design Cork" target="_blank" rel="noopener noreferrer">Website by Pixelcork</a>
+                  <span class="pc-credit-sep" aria-hidden="true">•</span>
+                  <a href="https://pixelcork.eu/portfolio.html" class="pc-credit-link" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                </div>
+
+                <style>
+                    .pc-credit{--pc-accent:#44BB88;display:inline-flex;gap:.5rem;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:0.9rem;color:#9fb0c2}
+                    .pc-credit .pc-credit-link{color:inherit;text-decoration:none;padding:6px 8px;border-radius:6px;font-weight:600;transition:background .18s,transform .12s}
+                    .pc-credit .pc-credit-link:hover{background:rgba(68,187,136,0.08);color:var(--pc-accent);transform:translateY(-1px)}
+                    .pc-credit .pc-credit-sep{color:#4b6070;font-weight:700}
+                    @media (prefers-reduced-motion:reduce){.pc-credit .pc-credit-link{transition:none}}
+                </style>
+                <p>&copy; 2026 PixelCork. All rights reserved. Handcrafted in Cork, Ireland.</p>
+            </div>
+        </footer>
+
+        <script type="module" src="js/supabase.js"></script>
+        <script type="module" src="js/admin.js"></script>
+    </body>
+</html>
