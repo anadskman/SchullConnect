@@ -20,6 +20,43 @@ buttons.forEach((button) => {
   });
 });
 
+async function compressImage(file) {
+  return new Promise((resolve) => {
+    const img = new Image();
+
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+
+      const maxWidth = 1200;
+
+      let width = img.width;
+      let height = img.height;
+
+      if (width > maxWidth) {
+        height = height * (maxWidth / width);
+        width = maxWidth;
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.drawImage(img, 0, 0, width, height);
+
+      canvas.toBlob(
+        (blob) => {
+          resolve(blob);
+        },
+        "image/webp",
+        0.8,
+      );
+    };
+
+    img.src = URL.createObjectURL(file);
+  });
+}
+
 // ======================
 // Image Preview
 // ======================
@@ -64,8 +101,8 @@ form.addEventListener("submit", async (e) => {
   // ======================
 
   if (file) {
-    if (file.size > 5 * 1024 * 1024) {
-      alert("Image must be under 5MB.");
+    if (file.size > 15 * 1024 * 1024) {
+      alert("Image must be under 15MB.");
 
       return;
     }
@@ -76,15 +113,16 @@ form.addEventListener("submit", async (e) => {
       return;
     }
 
-    const extension = file.name.split(".").pop();
+    const compressed = await compressImage(file);
 
-    const fileName = `${crypto.randomUUID()}.${extension}`;
+    const fileName = `${crypto.randomUUID()}.webp`;
 
     const { error: uploadError } = await supabase.storage
-
       .from("listing-images")
-
-      .upload(fileName, file);
+      .upload(fileName, compressed, {
+        contentType: "image/webp",
+        cacheControl: "31536000",
+      });
 
     if (uploadError) {
       console.error(uploadError);
@@ -115,44 +153,33 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  const contact_email =
-document.getElementById("email").value;
+  const contact_email = document.getElementById("email").value;
 
+  const phone = document.getElementById("phone").value;
 
-const phone =
-document.getElementById("phone").value;
+  const listing = {
+    user_id: user.id,
 
-const listing = {
+    title: document.getElementById("title").value,
 
-user_id:user.id,
+    description: document.getElementById("description").value,
 
-title:
-document.getElementById("title").value,
+    category: selectedCategory,
 
-description:
-document.getElementById("description").value,
+    location: document.getElementById("location").value,
 
-category:selectedCategory,
+    date: document.getElementById("date").value,
 
-location:
-document.getElementById("location").value,
+    image: imageUrl,
 
-date:
-document.getElementById("date").value,
+    contact_email: document.getElementById("email").value,
 
-image:imageUrl,
+    phone: document.getElementById("phone").value,
 
-contact_email:
-document.getElementById("email").value,
+    approved: false,
 
-phone:
-document.getElementById("phone").value,
-
-approved:false,
-
-featured:false
-
-};
+    featured: false,
+  };
 
   const { error } = await supabase
 
@@ -166,7 +193,7 @@ featured:false
     alert(error.message);
 
     return;
-}
+  }
 
   alert("Your listing has been submitted and is awaiting approval.");
 

@@ -145,6 +145,7 @@ function renderListings() {
         <img 
         src="${listing.image || "assets/default-listing.webp"}"
         alt="${listing.title}"
+        loading="lazy" decoding="async"
         >
 
 
@@ -192,19 +193,19 @@ ${listing.status}
         <div class="admin-actions">
 
 
-        <button data-action="approve" data-id="${listing.id}">
+        <button class="approve" data-action="approve" data-id="${listing.id}">
         ${listing.approved ? "Unapprove" : "Approve"}
         </button>
 
 
-        <button data-action="feature" data-id="${listing.id}">
+        <button class="feature" data-action="feature" data-id="${listing.id}">
         ${listing.featured ? "Remove Feature" : "Feature"}
         </button>
 
-        <button class="reject" onclick="rejectListing('${listing.id}')">Reject</button>
+        <button class="reject" data-action="reject" data-id="${listing.id}">Reject</button>
 
 
-        <button data-action="delete" data-id="${listing.id}">
+        <button class="delete" data-action="delete" data-id="${listing.id}">
         Delete
         </button>
 
@@ -234,6 +235,8 @@ function addButtonEvents() {
       if (action === "approve") approveListing(id);
 
       if (action === "feature") featureListing(id);
+
+      if (action === "reject") rejectListing(id);
 
       if (action === "delete") deleteListing(id);
     };

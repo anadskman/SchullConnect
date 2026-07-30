@@ -55,7 +55,72 @@ async function loadListing() {
   document.getElementById("image").src =
     data.image || "assets/default-listing.webp";
 
+  showContact(data);
+
+  showLocation(data);
+
+  loadRelated(data);
+
   setupSave(data.id);
+}
+
+function showContact(listing) {
+  const el = document.getElementById("contactInfo");
+  const parts = [];
+  if (listing.contact_email) {
+    parts.push(`<a href="mailto:${listing.contact_email}">${listing.contact_email}</a>`);
+  }
+  if (listing.phone) {
+    parts.push(`<a href="tel:${listing.phone}">${listing.phone}</a>`);
+  }
+  el.innerHTML = parts.length ? parts.join("") : "<p class=\"text-muted\">No contact info provided.</p>";
+}
+
+function showLocation(listing) {
+  const el = document.getElementById("map");
+  if (listing.location) {
+    const encoded = encodeURIComponent(listing.location);
+    el.innerHTML = `
+      <p>${listing.location}</p>
+      <a href="https://www.google.com/maps/search/${encoded}" target="_blank" rel="noopener noreferrer" class="btn secondary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Open in Maps
+      </a>`;
+  } else {
+    el.innerHTML = "<p class=\"text-muted\">No location specified.</p>";
+  }
+}
+
+async function loadRelated(listing) {
+  const el = document.getElementById("relatedListings");
+  const { data, error } = await supabase
+    .from("listings")
+    .select("*")
+    .eq("category", listing.category)
+    .eq("approved", true)
+    .neq("id", listing.id)
+    .order("created_at", { ascending: false })
+    .limit(4);
+
+  if (error || !data?.length) {
+    el.innerHTML = "<p class=\"text-muted\">No related listings found.</p>";
+    return;
+  }
+
+  el.innerHTML = data.map(related => `
+    <a href="listing.html?id=${related.id}" class="listing-link">
+      <article class="listing-card">
+        <div class="happening-now-image">
+          <img src="${related.image || 'assets/default-listing.webp'}" loading="lazy" decoding="async" alt="${related.title}">
+        </div>
+        <div class="listing-card-right">
+          <div class="listing-card-tag">${related.category}</div>
+          <h3 class="listing-card-title">${related.title}</h3>
+          <p class="listing-card-location">${related.location || ""}</p>
+        </div>
+      </article>
+    </a>
+  `).join("");
 }
 
 async function setupSave(listingId) {

@@ -1,44 +1,52 @@
 .submit-page{
 
-max-width:700px;
+    max-width:700px;
 
-margin:auto;
+    margin:auto;
 
 }
-
 
 .category-select{
 
-display:grid;
+    display:grid;
 
-grid-template-columns:
-repeat(2,1fr);
+    grid-template-columns:repeat(2,1fr);
 
-gap:12px;
+    gap:var(--space-sm);
 
 }
-
 
 .category-select button{
 
-padding:15px;
+    min-height:48px;
 
-border:none;
+    padding:0 16px;
 
-border-radius:16px;
+    border:none;
 
-background:white;
+    border-radius:var(--radius);
 
-box-shadow:var(--shadow);
+    background:var(--surface);
+
+    color:var(--text);
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
 
 }
 
+.category-select button:hover{
+
+    opacity:.95;
+
+}
 
 .category-select button.active{
 
-background:var(--primary);
+    background:var(--primary);
 
-color:white;
+    color:white;
 
 }
 
@@ -56,17 +64,17 @@ textarea {
 
     align-items:center;
 
-    padding:40px;
+    padding:var(--space-xl);
 
-    border:2px dashed #b7c6d4;
+    border:1px dashed var(--border);
 
-    border-radius:20px;
+    border-radius:var(--radius-card);
 
-    background:white;
+    background:var(--surface);
 
     cursor:pointer;
 
-    transition:.25s;
+    transition:var(--transition);
 
 }
 
@@ -74,21 +82,21 @@ textarea {
 
     border-color:var(--primary);
 
-    background:#f5fbff;
+    background:rgba(42,157,143,.05);
 
 }
 
 .upload-area h3{
 
-    margin-top:15px;
+    margin-top:var(--space-md);
 
 }
 
 .upload-area p{
 
-    margin-top:6px;
+    margin-top:var(--space-xs);
 
-    color:var(--text-light);
+    color:var(--text-muted);
 
 }
 
@@ -98,8 +106,10 @@ textarea {
 
     max-height:350px;
 
-    border-radius:16px;
+    border-radius:var(--radius);
 
     object-fit:cover;
+
+    display:block;
 
 }

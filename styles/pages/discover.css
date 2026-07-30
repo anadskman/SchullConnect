@@ -1,12 +1,12 @@
 .hero{
 
-margin-bottom:30px;
+margin-bottom:var(--space-xl);
 
 }
 
 .hero p{
 
-margin-top:8px;
+margin-top:var(--space-xs);
 
 }
 
@@ -16,17 +16,15 @@ margin-top:8px;
 
 display:flex;
 
-gap:10px;
+gap:var(--space-sm);
 
 overflow-x:auto;
 
-padding-bottom:10px;
+padding-bottom:var(--space-xs);
 
-margin:20px 0;
+margin:var(--space-lg) 0;
 
 }
-
-
 
 .filters::-webkit-scrollbar{
 
@@ -34,25 +32,35 @@ display:none;
 
 }
 
-
-
 .chip{
 
-padding:10px 18px;
+padding:var(--space-xs) var(--space-md);
 
 border:none;
 
 border-radius:999px;
 
-background:white;
+    background:var(--surface);
 
-box-shadow:var(--shadow);
+    box-shadow:var(--shadow);
 
-white-space:nowrap;
+    white-space:nowrap;
+
+font-weight:500;
+
+transition:var(--transition);
+
+cursor:pointer;
 
 }
 
+.chip:hover{
 
+opacity:.95;
+
+transform:translateY(-1px);
+
+}
 
 .chip.active{
 
@@ -62,19 +70,15 @@ color:white;
 
 }
 
-
-
 .toolbar{
 
 display:flex;
 
 justify-content:flex-end;
 
-margin-bottom:20px;
+margin-bottom:var(--space-lg);
 
 }
-
-
 
 .toolbar select{
 
@@ -82,17 +86,13 @@ width:auto;
 
 }
 
-
-
 .results{
 
 display:grid;
 
-gap:20px;
+gap:var(--space-md);
 
 }
-
-
 
 .load-more{
 
@@ -100,16 +100,14 @@ display:flex;
 
 justify-content:center;
 
-margin:40px 0;
+margin:var(--space-2xl) 0;
 
 }
-
-
 
 .empty{
 
 text-align:center;
 
-padding:60px 20px;
+padding:var(--space-2xl) var(--space-md);
 
 }

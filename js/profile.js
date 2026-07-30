@@ -98,19 +98,32 @@ document.getElementById("logoutButton").onclick = async () => {
 function loadTheme() {
   const theme = localStorage.getItem("theme");
 
-  if (theme === "light") {
-    document.body.classList.add("light");
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+}
+
+function syncThemeColor() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const meta = document.getElementById("themeColor");
+  if (meta) {
+    meta.setAttribute("content", isDark ? "#0F172A" : "#2A9D8F");
   }
 }
 
 themeToggle.onclick = () => {
-  document.body.classList.toggle("light");
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
-  const mode = document.body.classList.contains("light") ? "light" : "dark";
-
-  localStorage.setItem("theme", mode);
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("theme", "light");
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("theme", "dark");
+  }
+  syncThemeColor();
 };
 
-loadTheme();
+syncThemeColor();
 
 checkUser();

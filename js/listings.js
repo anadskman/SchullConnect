@@ -20,6 +20,7 @@ async function loadListings() {
     .order("created_at", {
         ascending: false,
     })
+    .range(0, 19)
 
     .limit(10);
 
@@ -68,7 +69,7 @@ function createCards(listings) {
             <a href="listing.html?id=${listing.id}" class="listing-link">
                 <article class="listing-card">
                     <div class="happening-now-image">
-                        <img src="${listing.image || 'assets/default-listing.webp'}" loading="lazy" alt="${listing.title}">
+                        <img src="${listing.image || 'assets/default-listing.webp'}" loading="lazy" decoding="async" alt="${listing.title}">
                     </div>
                     <div class="listing-card-right"><!--All Live-->
                         <div class="listing-card-tag">${listing.category}</div>

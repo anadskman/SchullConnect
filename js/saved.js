@@ -40,7 +40,8 @@ async function loadSavedListings() {
 
         .eq("user_id", user.id)
 
-        .order("created_at", { ascending: false });
+        .order("created_at", { ascending: false })
+        .range(0, 19);
 
     if (error) {
 
@@ -66,21 +67,22 @@ async function loadSavedListings() {
 
         if(!listing) return;
 
-        container.insertAdjacentHTML("beforeend", `
+container.insertAdjacentHTML("beforeend", `
 
 <a href="listing.html?id=${listing.id}" class="listing-link">
 
     <article class="listing-card">
 
-        <div class="listing-image">
+        <div class="happening-now-image">
 
             <img
                 src="${listing.image || "assets/placeholder.webp"}"
-                alt="${listing.title}">
+                alt="${listing.title}"
+                loading="lazy" decoding="async">
 
         </div>
 
-        <div class="listing-content">
+        <div class="listing-card-right">
 
             <span class="listing-card-tag">
 
@@ -88,7 +90,7 @@ async function loadSavedListings() {
 
             </span>
 
-            <h3>
+            <h3 class="listing-card-title">
 
                 ${listing.title}
 
@@ -100,7 +102,7 @@ async function loadSavedListings() {
 
             </p>
 
-            <p>
+            <p class="listing-card-desc">
 
                 ${listing.description}
 

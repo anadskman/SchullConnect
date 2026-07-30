@@ -1,6 +1,6 @@
 .delete-btn{
 
-margin-top:15px;
+margin-top:var(--space-md);
 
 width:100%;
 
@@ -8,15 +8,17 @@ padding:14px;
 
 border:none;
 
-border-radius:12px;
+border-radius:var(--radius);
 
-background:#dc2626;
+background:var(--danger);
 
 color:white;
 
 font-weight:600;
 
 cursor:pointer;
+
+transition:var(--transition);
 
 }
 

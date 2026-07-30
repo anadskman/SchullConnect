@@ -40,7 +40,8 @@ async function loadMyListings() {
 
     .order("created_at", {
       ascending: false,
-    });
+    })
+    .range(0, 19);
 
   if (error) {
     console.error(error);
@@ -56,7 +57,7 @@ async function loadMyListings() {
 
   container.innerHTML="";
 
-  data.forEach((listing) => {
+data.forEach((listing) => {
     container.innerHTML += `
 
 
@@ -74,6 +75,7 @@ class="listing-link">
 src="${listing.image || "assets/default-listing.webp"}"
 
 alt="${listing.title}"
+loading="lazy" decoding="async"
 
 >
 
@@ -92,7 +94,7 @@ ${escapeHTML(listing.category)}
 
 
 
-<h3>
+<h3 class="listing-card-title">
 
 ${escapeHTML(listing.title)}
 
@@ -108,7 +110,7 @@ ${escapeHTML(listing.location) || ""}
 
 
 
-<p>
+<p class="listing-card-desc">
 
 Status:
 ${listing.approved ? "Live" : "Pending approval"}
